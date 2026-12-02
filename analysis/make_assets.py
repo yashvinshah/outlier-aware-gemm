@@ -8,6 +8,7 @@ import os
 from data import aggregate, load_runs
 from figures import OUT, fig_f1, fig_f3, fig_f4, fig_f6
 from headline import build
+from tables import write_tables
 
 
 def main():
@@ -17,6 +18,7 @@ def main():
     fig_f3(agg)
     fig_f4(agg)
     fig_f6(agg)
+    write_tables(agg)
     numbers, facts = build(agg, runs)
     os.makedirs(OUT, exist_ok=True)
     numbers.to_csv(os.path.join(OUT, "headline_numbers.csv"), index=False)
